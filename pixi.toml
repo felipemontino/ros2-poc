@@ -1,0 +1,23 @@
+[workspace]
+authors = ["Felipe Ribeiro Montino <felipe.ribeiro.montino@gmail.com>"]
+channels = ["conda-forge", "robostack-jazzy"]
+name = "ros2_workspace"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+bridge = "python webots_bridge.py"
+move = "python test_move.py"
+stop = "python remote.py 0.0 0.0"
+accelerate = "python remote.py 1.5 0.0"
+goto = "python go_to_point.py"
+
+[dependencies]
+ros-jazzy-desktop = ">=0.11.0,<0.12"
+ros-jazzy-rmw-cyclonedds-cpp = ">=2.2.3,<3"
+ros-jazzy-geometry-msgs = ">=5.3.6,<6"
+ros-jazzy-rclpy = ">=7.1.9,<8"
+ros-jazzy-nav-msgs = ">=5.3.6,<6"
+
+[activation.env]
+RMW_IMPLEMENTATION = "rmw_cyclonedds_cpp"
